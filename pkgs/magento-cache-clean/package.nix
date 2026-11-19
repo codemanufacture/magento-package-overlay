@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation {
   pname = "magento-cache-clean";
-  version = "1.1.4-unstable-2026-08-10";
+  version = "1.1.4-unstable-2026-11-18";
 
   src = fetchFromGitHub {
     owner = "mage-os";
     repo = "magento-cache-clean";
-    rev = "71730b963a5be94092c418d83bd2ab18c8650370";
-    hash = "sha256-nj8Z7cikBRFXnmWY4xDnYHzxkSO79upVWRdgEG843ZU=";
+    rev = "4544d2882d8e4b318f8fdcdd44f578d3be633386";
+    hash = "sha256-J1Tg6PyW/IdXv9B2YoAH1z93TJyaWpsMvca9+n8p6AQ=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
