@@ -7,13 +7,13 @@
 
 emacsPackages.trivialBuild {
   pname = "magento-cache-clean";
-  version = "0.1.0-unstable-2026-10-22";
+  version = "0.1.0-unstable-2026-11-19";
 
   src = fetchFromGitHub {
     owner = "emacs-magento";
     repo = "magento-cache-clean.el";
-    rev = "2ab0511deb4989f6c00d3c21c85843c2acfb9128";
-    hash = "sha256-ssXVlO0R7syjgTbNhDOKWhiSJpL5GtUNwiT88hsYQLQ=";
+    rev = "3f05996394e3a6643943a17045784d78b5a21607";
+    hash = "sha256-XczaVb5kyNTqIOEngSd9HZ0yd3q8IcbRV36ZmZHrDZE=";
   };
 
   postPatch = ''
