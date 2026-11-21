@@ -2,13 +2,15 @@
 
 Nix overlay providing up-to-date Magento development tools.
 
+`n98-magerun2` and `magento-cache-clean` are packaged in nixpkgs, so this overlay no longer ships them.
+
 ## Packages
 
 | Package | Source |
 |---------|--------|
-| `n98-magerun2` | [netz98/n98-magerun2](https://github.com/netz98/n98-magerun2) |
-| `magento-cache-clean` | [mage-os/magento-cache-clean](https://github.com/mage-os/magento-cache-clean) |
 | `magento-cache-clean-el` | [emacs-magento/magento-cache-clean.el](https://github.com/emacs-magento/magento-cache-clean.el) |
+
+`magento-cache-clean-el` depends on `magento-cache-clean` from nixpkgs, which is on `master` but not yet on `nixpkgs-unstable`, so the flake follows `master` for now.
 
 ## Usage
 
@@ -17,26 +19,15 @@ Nix overlay providing up-to-date Magento development tools.
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/master";
     magento-overlay.url = "github:codemanufacture/magento-package-overlay";
   };
 
   outputs = { nixpkgs, magento-overlay, ... }: {
-    # NixOS configuration
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       modules = [
         { nixpkgs.overlays = [ magento-overlay.overlays.default ]; }
       ];
-    };
-
-    # Or in a devShell
-    devShells.x86_64-linux.default = let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-        overlays = [ magento-overlay.overlays.default ];
-      };
-    in pkgs.mkShell {
-      packages = [ pkgs.n98-magerun2 pkgs.magento-cache-clean ];
     };
   };
 }
@@ -44,7 +35,7 @@ Nix overlay providing up-to-date Magento development tools.
 
 ### Emacs package
 
-The `magento-cache-clean-el` package is available under `emacsPackages`. To use it with home-manager:
+To use `magento-cache-clean-el` with home-manager:
 
 ```nix
 programs.emacs = {
@@ -53,16 +44,9 @@ programs.emacs = {
 };
 ```
 
-### Run directly
-
-```sh
-nix run github:codemanufacture/magento-package-overlay#n98-magerun2
-nix run github:codemanufacture/magento-package-overlay#magento-cache-clean
-```
-
 ## Updates
 
-Packages are automatically checked for updates daily at 06:00 UTC via GitHub Actions. The update script can also be run manually:
+The package is checked for updates daily at 06:00 UTC via GitHub Actions. The update script can also be run manually:
 
 ```sh
 ./update.sh

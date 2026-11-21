@@ -16,11 +16,8 @@ jobs:
 
       - uses: cachix/install-nix-action@v31
 
-      - name: Build magento-cache-clean
-        run: nix build -L .#magento-cache-clean
-
-      - name: Build n98-magerun2
-        run: nix build -L .#n98-magerun2
+      - name: Build magento-cache-clean-el
+        run: nix build -L .#magento-cache-clean-el
 
       - name: Check flake
         run: nix flake check -L

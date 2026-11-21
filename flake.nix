@@ -1,7 +1,8 @@
 {
   description = "Nix overlay for Magento development tools";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+  # master until NixOS/nixpkgs#590875 (magento-cache-clean) reaches nixpkgs-unstable
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/master";
 
   outputs =
     { self, nixpkgs }:
@@ -17,9 +18,7 @@
     in
     {
       overlays.default = final: prev: {
-        magento-cache-clean = final.callPackage ./pkgs/magento-cache-clean/package.nix { };
         magento-cache-clean-el = final.callPackage ./pkgs/magento-cache-clean-el/package.nix { };
-        n98-magerun2 = final.callPackage ./pkgs/n98-magerun2/package.nix { };
       };
 
       packages = forAllSystems (
@@ -28,7 +27,7 @@
           pkgs = nixpkgs.legacyPackages.${system}.extend self.overlays.default;
         in
         {
-          inherit (pkgs) magento-cache-clean magento-cache-clean-el n98-magerun2;
+          inherit (pkgs) magento-cache-clean-el;
         }
       );
     };
