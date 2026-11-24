@@ -5,7 +5,7 @@
   emacsPackages,
 }:
 
-emacsPackages.trivialBuild {
+emacsPackages.melpaBuild {
   pname = "magento-cache-clean";
   version = "0.1.0-unstable-2026-11-19";
 
