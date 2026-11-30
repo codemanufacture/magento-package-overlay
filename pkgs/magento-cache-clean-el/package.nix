@@ -12,8 +12,8 @@ emacsPackages.melpaBuild {
   src = fetchFromGitHub {
     owner = "emacs-magento";
     repo = "magento-cache-clean.el";
-    rev = "eb2bd1f3e542fcee0de3a0a7d086ae2d86c79978";
-    hash = "sha256-u1AG2/Wc0+Kd0ZfBDL/5m2eOSk5qOxDyD8XUNBGeiVI=";
+    rev = "dddfda1eda6f8dccc743e19d7c66473c8956874c";
+    hash = "sha256-hKt4UuGs8FFgMKni7JXvL0DW6n9gnu5+s8rZ3Zzc1U4=";
   };
 
   postPatch = ''
